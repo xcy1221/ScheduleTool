@@ -2,12 +2,14 @@
 schema_version: 2
 project_id: "566606cd-b710-3574-86cd-7246d450b4e3"
 maintenance_status: maintained
-last_reviewed: "2026-11-20"
+last_reviewed: "2026-12-17"
 ---
 
 ## 维护状态记录
 
 仍在维护日程、TODO、MCP 和服务器面板集成。
+
+2026-12-17 隧道在反代网络改用动态 IP，Codex 状态和日程查询通过。见 [部署记录](docs/deployment.md#7-部署记录)。
 
 2026-11-20：前端 `20261120-scroll1` 将登录和业务内容的滚动限制在顶栏下方。见 [部署记录](docs/deployment.md#7-部署记录)。
 

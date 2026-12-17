@@ -65,7 +65,7 @@ app.mcp.api-password-file=/run/secrets/api-password.txt
 
 ## 3. 网络与配置
 
-- `.env` 填写镜像版本、`JAVA_IMAGE` 和三个外部网络；应用 MySQL 地址与 Tunnel 的 Caddy 地址使用空闲固定 IP，ISP 出站网络动态分配地址。SQL host 对应应用在 MySQL 网络的来源。
+- `.env` 填写镜像版本、`JAVA_IMAGE` 和三个外部网络。仅应用在 MySQL 网络中使用固定地址 `MYSQL_IPV4`，与 SQL 账号的 host 匹配。隧道在 `caddy-proxy` 和 `isp-egress` 均由 Docker 动态分配地址。
 - `tunnel.yaml` 替换 tunnel ID、MCP HTTPS 地址及 Harpoon 精确 host 正则。控制平面经 `http://isp-gateway:17890` 代理，Tunnel worker 连接既有 `isp-gateway_default` 网络；该监听仅在代理容器内开放，强制使用 `ISPProxyGroup`，不发布宿主端口。其他环境按实际代理地址和网络调整。
 - `caddy-root.crt` 为内部公开 CA；如果使用公共 CA，移除 Compose 的 `--ca-bundle` 参数与对应证书挂载，使用镜像的系统 CA。
 - 只有确实需要 Docker 回流访问时，才在现有内网拒绝规则前加入 `caddy-route.caddy`，替换网关占位值。它按来源 IP、路径和方法放行 MCP POST、元数据 GET、token/revoke POST；同网关其他容器也能访问这些端点，身份由 OAuth 校验。
@@ -85,4 +85,13 @@ docker compose ps
 
 已有服务器管理工具时，通过其预置挂载、登记文件来源、检查差异并发布；不要把整个私密目录登记成公开配置源。回退恢复旧配置及镜像，保留 V3 新表，数据库恢复先在隔离库演练。
 
-仅切换出站时，先检查计划与漂移，保留 Caddy 固定地址、tunnel ID、运行密钥及 Tunnel 镜像，只重建 `scheduletool-tunnel`。回查健康检查、控制平面轮询和实际 MCP 调用；无需重建应用镜像或发布 JAR。运行变更见 [部署记录](../../docs/deployment.md#7-部署记录)。
+### 仅更新隧道网络
+
+先检查漂移并备份配置，确认反代按实际回流网关放行。旧版升级时，将隧道服务下的 `caddy-proxy` 改为 `caddy-proxy: {}`，移除其 `ipv4_address`。新版已忽略旧 `.env` 中的 `TUNNEL_PROXY_IPV4`。保留 tunnel ID 和密钥，确认后端健康后用现有镜像单独重建隧道。
+
+```sh
+docker compose config --quiet
+docker compose up -d --no-deps --no-build --pull never --wait --wait-timeout 120 scheduletool-tunnel
+```
+
+确认后端启动时间不变，检查隧道控制平面轮询并实测 `schedule_status`。运行变更见 [部署记录](../../docs/deployment.md#7-部署记录)。

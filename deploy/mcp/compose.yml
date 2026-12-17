@@ -61,8 +61,7 @@ services:
       - ./caddy-root.crt:/etc/scheduletool-caddy.crt:ro,Z
       - ./private/tunnel-runtime-key:/run/secrets/tunnel-runtime-key:ro,Z
     networks:
-      caddy-proxy:
-        ipv4_address: ${TUNNEL_PROXY_IPV4:?required}
+      caddy-proxy: {}
       isp-egress: {}
     read_only: true
     tmpfs: [/tmp]
