@@ -34,7 +34,7 @@ Dot 刷新插件后仍显示旧来源枚举时，按[工具定义缓存排障](m
 
 Secure MCP Tunnel 由客户端出站轮询 OpenAI。运行需 Tunnels Read + Use，创建／管理需 Read + Manage，并关联目标工作区；授权服务器的可达性须单独验证。以 [OpenAI 官方隧道指南](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels) 的当前流程为准。
 
-容器模板的控制平面代理为 `http://isp-gateway:17890`，通过既有 `isp-gateway_default` 网络出站；代理监听强制使用 `ISPProxyGroup`，不发布宿主端口。隧道仍通过 `caddy-proxy` 访问 MCP。切换出站只调整 Tunnel worker，不更换 tunnel ID、运行密钥或应用 JAR；回查控制平面轮询及实际工具调用，见 [部署记录](deployment.md#7-部署记录)。
+容器模板的控制平面代理为 `http://isp-gateway:17890`，通过既有 `isp-gateway_default` 网络出站。代理监听强制使用 `ISPProxyGroup`，不发布宿主端口。隧道通过 `caddy-proxy` 访问 MCP，两个网络均动态分配地址。切换出站只调整 Tunnel worker，不更换 tunnel ID、运行密钥或应用 JAR。回查控制平面轮询及实际工具调用，见 [部署记录](deployment.md#7-部署记录)。
 
 ## 本机隔离验收
 

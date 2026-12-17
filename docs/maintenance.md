@@ -60,6 +60,10 @@ sha256sum scheduletool.sql > scheduletool.sql.sha256
 - 隧道 ready 不代表授权和工具调用已通过；核对真实轮询、OAuth 发现和工具调用。无 Bearer 的 401 可能只是鉴权挑战。
 - 本机更新使用 `stop.ps1` → `build.ps1` → `start.ps1`；保留 `.local` 和独立开发库。
 
+### 网页可用但插件调用失败
+
+若 `/schedule/health` 返回 `UP`，先用 `docker compose ps -a` 查看 `scheduletool-tunnel`。若已退出，检查容器的 `State.Error`。出现 `failed to set up container networking: Address already in use` 时，用 `docker network inspect` 对照隧道配置与当前地址占用。旧模板可按 [隧道升级步骤](../deploy/mcp/README.md#仅更新隧道网络) 改用动态地址并单独重建隧道。保留应用的 MySQL 固定地址。
+
 ### Dot 刷新工具后仍显示旧参数
 
 2026-11-15：PR #11 部署后，Codex 已收到 `source: string` 和“Dot 填 DOT”的说明，Dot 刷新插件后仍报告旧 `CHATGPT/CODEX/OTHER/UNKNOWN` 枚举。用户重启 Dot 后恢复。疑似客户端工具定义缓存未刷新，尚未确认产品缺陷。

@@ -11,7 +11,7 @@
 - [独立前端](docs/independent-web.md)：不可变资源版本、后端健康检查与独立发布。
 - [项目图标](docs/项目图标.md)：已确认的 SVG 素材与使用范围。
 - [MCP 接入](docs/mcp.md)：OAuth 配置、14 个工具与本地验收。
-- MCP Tunnel 模板使用独立 ISP 出站代理；配置与运行变更见 [MCP 部署](deploy/mcp/README.md) 和 [部署记录](docs/deployment.md#7-部署记录)。
+- MCP 隧道使用动态 IP，控制平面经独立 ISP 代理出站。配置与运行变更见 [MCP 部署](deploy/mcp/README.md) 和 [部署记录](docs/deployment.md#7-部署记录)。
 - [维护与备份](docs/maintenance.md)：升级、重启、恢复和排障。
 - [文档索引与目录说明](docs/README.md)：文件用途和项目目录。
 
